@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YT Smart scroll</title>
+  <style>
+    :root {
+      --bg: #161616;
+      --surface: #222222;
+      --fg: #f1f1f1;
+      --sub: #b3b3b3;
+      --border: rgba(255, 255, 255, 0.1);
+      --input-bg: #141414;
+      --accent: #ff4d6d;
+      --badge-bg: rgba(255, 0, 51, 0.18);
+    }
+
+    body.light {
+      --bg: #ffffff;
+      --surface: #f4f4f4;
+      --fg: #0f0f0f;
+      --sub: #606060;
+      --border: rgba(0, 0, 0, 0.1);
+      --input-bg: #ffffff;
+      --accent: #cc002b;
+      --badge-bg: rgba(204, 0, 43, 0.12);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .card {
+      width: 292px;
+      padding: 16px;
+      background: var(--bg);
+      box-sizing: border-box;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .top img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--badge-bg);
+      color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .desc {
+      margin: 0 0 12px 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--sub);
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .option-row label {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    select {
+      background: var(--input-bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .links a {
+      color: var(--fg);
+      text-decoration: none;
+      padding: 7px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .links a:hover {
+      border-color: var(--accent);
+    }
+
+    .credits {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .credits strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <img src="icon.png" alt="YT Smart scroll Icon" />
+      <div class="title">
+        <h1>YT Smart scroll</h1>
+        <span class="badge">Version 1.0</span>
+      </div>
+    </div>
+
+    <p class="desc">
+      Independent default suggestions scroll, unified theater scroll, real-time top-left floating player, and fullscreen suggestions drawer with controls show/hide.
+    </p>
+
+    <div class="option-row">
+      <label for="default-size">Default Player Size</label>
+      <select id="default-size">
+        <option value="medium">Medium</option>
+        <option value="mini">Mini</option>
+      </select>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/GenieCodebase/YT-Smart-scroll/issues/new" target="_blank" rel="noopener noreferrer">
+        <span>Report an Issue / Feedback</span>
+        <span>↗</span>
+      </a>
+      <a href="https://github.com/GenieCodebase/YT-Smart-scroll" target="_blank" rel="noopener noreferrer">
+        <span>GitHub Repository</span>
+        <span>↗</span>
+      </a>
+      <a href="https://youtube.com/@geniecodebase?si=ajhvhdA_pgtqo7KB" target="_blank" rel="noopener noreferrer">
+        <span>YouTube Channel</span>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="credits">
+      <span>Created by</span>
+      <strong>Genie Codebase [GC]</strong>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

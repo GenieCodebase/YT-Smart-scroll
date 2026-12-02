@@ -1,0 +1,450 @@
+/* ==========================================================================
+   YT Smart scroll - v1.0
+   Created by: Genie Codebase [GC]
+   Repository: https://github.com/GenieCodebase/YT-Smart-scroll
+   ========================================================================== */
+
+:root {
+  --yts-w: 432px;
+  --yts-h: 243px;
+  --yts-top: 66px;
+  --yts-left: 20px;
+  --yts-fs-w: 344px;
+  --yts-glass-bg: rgba(24, 24, 24, 0.74);
+  --yts-glass-fg: #f1f1f1;
+  --yts-glass-sub: rgba(241, 241, 241, 0.72);
+  --yts-glass-border: rgba(255, 255, 255, 0.14);
+}
+
+body.yts-light {
+  --yts-glass-bg: rgba(255, 255, 255, 0.78);
+  --yts-glass-fg: #0f0f0f;
+  --yts-glass-sub: rgba(15, 15, 15, 0.72);
+  --yts-glass-border: rgba(0, 0, 0, 0.12);
+}
+
+body.yts-mini {
+  --yts-w: 300px;
+  --yts-h: 169px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Default Mode (Theater OFF): Independent Right Suggestions Scroll
+   -------------------------------------------------------------------------- */
+ytd-watch-flexy[yts-watch="true"]:not([theater]):not([fullscreen]) #columns {
+  align-items: flex-start !important;
+}
+
+ytd-watch-flexy[yts-watch="true"]:not([theater]):not([fullscreen]) #secondary {
+  position: sticky !important;
+  top: 64px !important;
+  max-height: calc(100vh - 72px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(136, 136, 136, 0.35) transparent;
+}
+
+ytd-watch-flexy[yts-watch="true"]:not([theater]):not([fullscreen]) #secondary::-webkit-scrollbar {
+  width: 6px;
+}
+
+ytd-watch-flexy[yts-watch="true"]:not([theater]):not([fullscreen]) #secondary::-webkit-scrollbar-thumb {
+  background: rgba(136, 136, 136, 0.35);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Top-Layer Floating Player (Above Comments/Page, Behind Left Sidebar)
+   -------------------------------------------------------------------------- */
+tp-yt-app-drawer#guide,
+ytd-mini-guide-renderer,
+#guide-wrapper {
+  z-index: 2147483646 !important;
+}
+
+#masthead-container {
+  z-index: 2147483635 !important;
+}
+
+#yts-float-wrap {
+  display: none;
+  position: fixed;
+  top: var(--yts-top);
+  left: var(--yts-left);
+  width: var(--yts-w);
+  max-width: calc(100vw - 16px);
+  z-index: 2147483625;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+body.yts-float-on #yts-float-wrap {
+  display: block;
+}
+
+#yts-float-screen {
+  position: relative;
+  width: 100%;
+  height: var(--yts-h);
+  background: #000;
+  cursor: pointer;
+}
+
+#yts-float-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#yts-float-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  padding: 0 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+#yts-float-screen:hover #yts-float-bar {
+  opacity: 1;
+}
+
+.yts-bar-btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.yts-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.yts-bar-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+#yts-float-seek {
+  flex: 1;
+  height: 4px;
+  accent-color: #ff0033;
+  cursor: pointer;
+}
+
+#yts-float-clock {
+  color: #fff;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+/* Blurred translucent glass footer */
+#yts-float-footer {
+  width: 100%;
+  background: var(--yts-glass-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  color: var(--yts-glass-fg);
+  border-top: 1px solid var(--yts-glass-border);
+  padding: 8px 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: grab;
+  user-select: none;
+}
+
+#yts-float-footer.yts-dragging {
+  cursor: grabbing;
+}
+
+#yts-float-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+#yts-float-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--yts-glass-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#yts-float-channel {
+  font-size: 11px;
+  color: var(--yts-glass-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#yts-float-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.yts-act-btn {
+  background: transparent;
+  border: none;
+  color: var(--yts-glass-fg);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yts-act-btn:hover {
+  background: rgba(128, 128, 128, 0.22);
+}
+
+.yts-act-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   3. Fullscreen Mode: No Black Glow, Centered Tall Panel, Controls Show/Hide
+   -------------------------------------------------------------------------- */
+ytd-watch-flexy[yts-watch="true"][fullscreen] .ytp-fullscreen-grid,
+ytd-watch-flexy[yts-watch="true"][fullscreen] .ytp-suggestion-set,
+ytd-watch-flexy[yts-watch="true"][fullscreen] .ytp-gradient-bottom,
+ytd-watch-flexy[yts-watch="true"][fullscreen] .ytp-gradient-top {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+
+/* Prevent quick action buttons & bottom bar from lifting on scroll down */
+ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player .ytp-chrome-bottom,
+ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player yt-player-quick-action-buttons,
+ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player [class*="ytPlayerQuickActionButtonsHost"] {
+  bottom: 0 !important;
+  transform: none !important;
+}
+
+/* Hide quick action buttons, seek bar & other controls while suggestions panel is open */
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player .ytp-chrome-bottom,
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player .ytp-chrome-top,
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player .ytp-fullscreen-action-bar,
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player .ytp-overlay-actions,
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player yt-player-quick-action-buttons,
+body.yts-fs-open ytd-watch-flexy[yts-watch="true"][fullscreen] #movie_player [class*="ytPlayerQuickActionButtonsHost"],
+body.yts-fs-open #yts-fs-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+
+/* Small bottom trigger button in fullscreen */
+#yts-fs-btn {
+  display: none;
+  position: fixed;
+  bottom: 14px;
+  right: 16px;
+  z-index: 2147483630;
+  background: rgba(24, 24, 24, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f1f1f1;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-family: "Roboto", Arial, sans-serif;
+  cursor: pointer;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+
+body.yts-fs-mode #yts-fs-btn {
+  display: inline-flex;
+}
+
+#yts-fs-btn:hover {
+  background: rgba(42, 42, 42, 0.88);
+}
+
+/* Taller, vertically centered suggestions panel on the right */
+#yts-fs-panel {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  width: var(--yts-fs-w);
+  max-width: calc(100vw - 32px);
+  height: 82vh;
+  max-height: calc(100vh - 56px);
+  background: rgba(18, 18, 18, 0.62);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  z-index: 2147483640;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 48px));
+  transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s ease;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+#yts-fs-panel.yts-fs-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+#yts-fs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#yts-fs-close {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+#yts-fs-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+#yts-fs-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+#yts-fs-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#yts-fs-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 3px;
+}
+
+.yts-fs-card {
+  display: flex;
+  gap: 9px;
+  text-decoration: none;
+  color: #fff;
+  padding: 5px;
+  border-radius: 8px;
+  transition: background 0.14s ease;
+  cursor: pointer;
+}
+
+.yts-fs-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.yts-fs-thumb {
+  position: relative;
+  width: 112px;
+  min-width: 112px;
+  height: 63px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111;
+}
+
+.yts-fs-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yts-fs-dur {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.yts-fs-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.yts-fs-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: #f5f5f5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+
+.yts-fs-chan {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
